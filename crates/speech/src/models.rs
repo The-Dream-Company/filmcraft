@@ -320,6 +320,20 @@ fn agent() -> ureq::Agent {
 mod tests {
     use super::*;
 
+    /// The pure-Rust crypto provider behind model downloads must still yield a usable
+    /// rustls client config (TLS 1.3 and 1.2), so the TLS stack can move off the
+    /// vulnerable rustls-webpki 0.102 without breaking downloads.
+    #[cfg(feature = "download")]
+    #[test]
+    fn download_tls_provider_builds_a_client_config() {
+        let provider = std::sync::Arc::new(rustls_rustcrypto::provider());
+        assert!(!provider.cipher_suites.is_empty());
+        assert!(!provider.kx_groups.is_empty());
+        let builder = rustls::ClientConfig::builder_with_provider(provider).with_protocol_versions(&[&rustls::version::TLS13, &rustls::version::TLS12]);
+        assert!(builder.is_ok(), "{:?}", builder.err());
+        let _ = agent();
+    }
+
     #[test]
     fn catalogue_is_pinned_and_checksummed() {
         assert!(find(DEFAULT_MODEL).is_some());
