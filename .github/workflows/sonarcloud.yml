@@ -17,4 +17,6 @@ concurrency:
 jobs:
   sonarcloud:
     uses: storytold/craft-common-actions/.github/workflows/sonarcloud.yml@dd90bc3076f9982de6d5207aa5575d6afe11604e # main (2026-11-29)
-    secrets: inherit
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_CLOUD_PAT: ${{ secrets.SONAR_CLOUD_PAT }}
