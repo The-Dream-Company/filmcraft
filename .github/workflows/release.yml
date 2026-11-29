@@ -20,8 +20,7 @@ concurrency:
 
 jobs:
   release:
-    # Intentionally tracked at @main (not SHA-pinned) so org-wide CI improvements, security fixes, and build optimizations propagate without PR churn across all craftapp repos.
-    uses: storytold/craft-common-actions/.github/workflows/release.yml@main
+    uses: storytold/craft-common-actions/.github/workflows/release.yml@dd90bc3076f9982de6d5207aa5575d6afe11604e # main (2026-11-29)
     with:
       app-name: filmcraft
       app-title: FilmCraft
